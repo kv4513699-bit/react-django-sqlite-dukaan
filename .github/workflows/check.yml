@@ -1,0 +1,13 @@
+name: Check Project
+on: [push]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Backend Files
+        run: ls backend/shop/models.py backend/db.sqlite3
+      - name: Check Frontend Files
+        run: ls frontend/src/App.jsx
+      - name: All OK
+        run: echo "Dukaan Project OK hai"
